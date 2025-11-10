@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Bartłomiej Adach / K!M_P33K</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  * {margin:0; padding:0; box-sizing:border-box;}
+  body {
+    background:radial-gradient(circle at center, #000 0%, #000 100%);
+    color:#fff;
+    font-family:"Poppins", sans-serif;
+    min-height:100vh;
+    position:relative;
+    overflow-y:auto;
+    animation:bgPulse 10s ease-in-out infinite;
+  }
+
+  /* Preloader z progress barem */
+  .preloader {
+    position:fixed; top:0; left:0; width:100%; height:100%;
+    background:radial-gradient(circle at center, rgba(0,0,0,0.9) 0%, #000 100%);
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    z-index:9999; opacity:0; transition:opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: opacity;
+  }
+  .preloader.show { opacity:1; }
+  .preloader.hide { opacity:0; }
+  .spinner {
+    width:60px; height:60px; border:3px solid rgba(255,0,87,0.3); border-top:3px solid #ff0057;
+    border-radius:50%; animation: spin 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+    margin-bottom:1rem;
+  }
+  .preloader-text {
+    font-size:1.5rem; font-weight:300; letter-spacing:2px; color:#ff80aa;
+    animation:softGlow 2s ease-in-out infinite alternate;
+    margin-bottom:1rem;
+  }
+  .progress-container {
+    width:80%; max-width:300px; height:4px; background:rgba(255,255,255,0.1);
+    border-radius:2px; overflow:hidden; margin-bottom:1rem;
+  }
+  .progress-fill {
+    height:100%; background:linear-gradient(90deg, #ff0057, #ff80aa); border-radius:2px;
+    width:0%; transition:width 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow:0 0 10px rgba(255,0,87,0.5);
+    will-change: width;
+  }
+  .progress-text {
+    font-size:1rem; color:#ff80aa; font-weight:300;
+  }
+  @keyframes spin {
+    0% { transform:rotate(0deg); }
+    100% { transform:rotate(360deg); }
+  }
+
+  @keyframes bgPulse {
+    0%, 100% {background:radial-gradient(circle at center, #000 0%, #000 100%);}
+    50% {background:radial-gradient(circle at 40% 60%, #000 0%, #000 100%);}
+  }
+
+  .datetime {
+    position:fixed;
+    top:60px;
+    right:60px;
+    text-align:right;
+    color:#fff;
+    font-weight:400;
+    z-index:2;
+    opacity:0;
+    animation: fadeInUp 1s ease-out 0.8s forwards;
+  }
+  .datetime .date {
+    font-size:3rem;
+    font-weight:600;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:#fff;
+    animation:softGlow 6s ease-in-out infinite;
+    display:block;
+    position:relative;
+  }
+  .datetime .date::after {
+    content:'';
+    display:block;
+    width:100%;
+    height:3px;
+    background:linear-gradient(90deg, transparent, #ff0057, #ff80aa, #ff0057, transparent);
+    margin-top:10px;
+    background-size:300% 100%;
+    animation:underlineSoft 6s ease-in-out infinite;
+  }
+  .datetime .time {
+    display:inline-block;
+    font-size:1.2rem;
+    font-weight:300;
+    letter-spacing:1px;
+    background:rgba(255,255,255,0.1);
+    padding:6px 14px;
+    border-radius:50px;
+    color:#fff;
+    transition:all 0.3s ease;
+  }
+  .datetime .time:hover {
+    background:#ff0057;
+    color:#fff;
+  }
+
+  @keyframes softGlow {
+    0%, 100% {text-shadow:0 0 4px #ff0057, 0 0 10px #ff0057;}
+    50% {text-shadow:0 0 10px #ff4081, 0 0 25px #ff0057;}
+  }
+
+  @keyframes underlineSoft {
+    0% {background-position:0% 50%; opacity:0.4;}
+    50% {background-position:100% 50%; opacity:0.8;}
+    100% {background-position:0% 50%; opacity:0.4;}
+  }
+
+  /* Nowe animacje wejścia/wyjścia */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* Parallax Layers */
+  .parallax-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .light-overlay {
+    background:radial-gradient(circle at 50% 50%, rgba(255,0,90,0.15), rgba(0,0,0,0) 60%);
+    mix-blend-mode:screen;
+    z-index: 0;
+    transition: all 0.5s ease-out;
+  }
+
+  /* Starry background layer */
+  .stars-layer {
+    background-image: 
+      radial-gradient(2px 2px at 20px 30px, #ff80aa, transparent),
+      radial-gradient(2px 2px at 40px 70px, rgba(255,128,170,0.8), transparent),
+      radial-gradient(1px 1px at 90px 40px, #ff0057, transparent),
+      radial-gradient(1px 1px at 130px 80px, rgba(255,0,87,0.6), transparent),
+      /* Add more stars for density */
+      radial-gradient(2px 2px at 160px 20px, #ff80aa, transparent),
+      radial-gradient(1px 1px at 200px 60px, #ff0057, transparent),
+      radial-gradient(2px 2px at 240px 90px, rgba(255,128,170,0.8), transparent),
+      radial-gradient(1px 1px at 280px 30px, rgba(255,0,87,0.6), transparent);
+    background-repeat: repeat;
+    background-size: 300px 100px;
+    opacity: 0.8;
+    z-index: -2;
+  }
+
+  /* Mid-layer: subtle geometric shapes */
+  .shapes-layer {
+    background-image: 
+      conic-gradient(from 0deg at 50% 50%, transparent 0deg, #ff0057 90deg, transparent 180deg),
+      conic-gradient(from 180deg at 50% 50%, transparent 0deg, #ff80aa 270deg, transparent 360deg);
+    opacity: 0.1;
+    z-index: -1;
+    mix-blend-mode: screen;
+  }
+
+  img.bg {
+    position:fixed;
+    top:0;
+    left:0;
+    transform: none;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index: -3;
+    opacity:0;
+    animation:zoomMove 20s ease-in-out infinite;
+    transition: opacity 1s ease-out;
+    will-change: transform;
+  }
+
+  @keyframes zoomMove {
+    0%, 100% {transform:scale(1);}
+    50% {transform:scale(1.05);}
+  }
+
+  .left, .right {
+    position:absolute;
+    width:45%;
+    max-width:600px;
+    display:flex;
+    flex-direction:column;
+    z-index:1;
+    opacity:0;
+  }
+
+  .left {top:60px; left:60px; text-align:left; align-items:flex-start; animation: fadeInUp 1s ease-out 0.3s forwards; }
+  .right {bottom:60px; right:60px; text-align:right; align-items:flex-end; animation: fadeInUp 1s ease-out 0.6s forwards; }
+
+  .main-content {
+    position: relative;
+    min-height: 200vh;
+    padding-bottom: 100px;
+  }
+
+  .quotes-container {
+    position:relative;
+    margin: 200px 0 0 60px;
+    z-index:3;
+    color:#fff;
+    max-width:80vw;
+    opacity:0;
+    animation: fadeInUp 1s ease-out 1s forwards;
+    will-change: transform;
+  }
+  .quote {
+    font-family:'Playfair Display', serif;
+    font-size:2.8rem;
+    font-style:italic;
+    font-weight:500;
+    color:#fff;
+    text-transform:none;
+    white-space:nowrap;
+    border-right:3px solid #ff0057;
+    display:inline-block;
+    animation:blink 1s step-end infinite;
+    opacity:0;
+    transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: opacity, transform;
+    transform: translateZ(0);
+  }
+  .author {
+    font-family:'Playfair Display', serif;
+    font-size:1.4rem;
+    font-weight:400;
+    color:#ff80aa;
+    margin-top:8px;
+    opacity:0;
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position:absolute;
+    left:0;
+    bottom:-35px;
+    transform: translateY(10px) scale(0.95) translateZ(0);
+    will-change: opacity, transform;
+  }
+  .author.visible {
+    opacity:1;
+    transform: translateY(0) scale(1) translateZ(0);
+  }
+
+  /* Wyjście dla cytatu */
+  .quote.fade-out, .author.fade-out {
+    opacity:0;
+    transform: translateY(-20px) scale(0.95) translateZ(0);
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  @keyframes blink {
+    from, to { border-color:transparent; }
+    50% { border-color:#ff0057; }
+  }
+
+  h1 {
+    font-size:3rem;
+    letter-spacing:3px;
+    font-weight:600;
+    text-transform:uppercase;
+    position:relative;
+    display:inline-block;
+    color:#fff;
+    animation:softGlow 6s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  h1::after {
+    content:'';
+    display:block;
+    width:100%;
+    height:3px;
+    background:linear-gradient(90deg, transparent, #ff0057, #ff80aa, #ff0057, transparent);
+    margin-top:10px;
+    background-size:300% 100%;
+    animation:underlineSoft 6s ease-in-out infinite;
+  }
+
+  .info {display:flex; flex-wrap:wrap; margin-top:20px; max-width:100%;}
+  .info span {
+    font-size:1.2rem; font-weight:300; letter-spacing:1px;
+    background:rgba(255,255,255,0.1);
+    padding:6px 14px; border-radius:50px; margin:5px 8px 0 0;
+    white-space:nowrap; transition:all 0.3s ease;
+    opacity:0;
+    animation: fadeInScale 0.5s ease-out forwards;
+    will-change: transform;
+  }
+  .info span:nth-child(1) { animation-delay: 0.4s; }
+  .info span:nth-child(2) { animation-delay: 0.5s; }
+  .info span:nth-child(3) { animation-delay: 0.6s; }
+  .info span:nth-child(4) { animation-delay: 0.7s; }
+  .info span:nth-child(5) { animation-delay: 0.8s; }
+  .info span:hover {background:#ff0057; color:#fff; transform: scale(1.05); }
+
+  .buttons {display:flex; justify-content:space-between; flex-wrap:nowrap; width:100%; margin-top:25px;}
+  .buttons button {
+    flex:1; background:none; border:1px solid #ff0057; color:#ff0057; padding:10px 0;
+    border-radius:50px; font-size:1rem; cursor:pointer; 
+    margin:0 5px; white-space:nowrap;
+    opacity:0;
+    animation: fadeInScale 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    transform: translateX(-10px) translateZ(0);
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position:relative; overflow:hidden;
+    will-change: transform, box-shadow;
+  }
+  .buttons button:nth-child(1) { animation-delay: 0.9s; transform: translateX(-20px) translateZ(0); }
+  .buttons button:nth-child(2) { animation-delay: 1s; }
+  .buttons button:nth-child(3) { animation-delay: 1.1s; transform: translateX(20px) translateZ(0); }
+  .buttons button:hover, .buttons button:focus {
+    background:#ff0057; color:#fff; transform: scale(1.05) translateZ(0);
+    box-shadow: 0 0 20px rgba(255, 0, 87, 0.5);
+  }
+  .buttons button:active {
+    transform: scale(0.98) translateY(2px) translateZ(0);
+    transition: all 0.1s ease-out;
+  }
+  .buttons button::before {
+    content:''; position:absolute; top:50%; left:50%; width:0; height:0;
+    border-radius:50%; background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%) translateZ(0);
+    transition: width 0.6s ease-out, height 0.6s ease-out;
+  }
+  .buttons button:active::before {
+    width:300px; height:300px;
+  }
+
+  .qr {margin-top:30px; border:1px solid #ff0057; border-radius:50px; background:transparent;
+    display:flex; align-items:center; justify-content:center; opacity:0; animation: fadeInUp 0.8s ease-out 1.2s forwards; }
+  .qr img {width:100%; height:auto; object-fit:contain;}
+
+  /* Bio Modal */
+  .bio-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  .bio-modal.show {
+    display: flex;
+    opacity: 1;
+  }
+  .bio-content {
+    max-width: 600px;
+    padding: 40px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid #ff0057;
+    border-radius: 20px;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    will-change: opacity, transform;
+  }
+  .bio-modal.show .bio-content {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .bio-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    animation: softGlow 6s ease-in-out infinite;
+  }
+  .bio-content p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+  .close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: 1px solid #ff0057;
+    color: #ff0057;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .close-btn:hover {
+    background: #ff0057;
+    color: #fff;
+  }
+
+  @media (max-width:1200px) {
+    .quote {
+      white-space:normal;
+      text-align:left;
+      word-break:break-word;
+    }
+  }
+
+  @media (max-width:768px) {
+    body {overflow-y:auto; height:auto;}
+    .left, .right, .quotes-container {position:static; width:100%; align-items:flex-start; text-align:left; padding:30px; margin:20px 0;}
+    h1 {font-size:2rem;}
+    .buttons {flex-direction:row; justify-content:space-around; width:100%; gap:10px;}
+    .buttons button {flex:1; margin:0;}
+    section {margin-bottom:400px;}
+    .qr {align-self:left; width:80%;}
+    .datetime {display:none;}
+    .main-content {min-height: auto; padding-bottom: 50px;}
+    .quotes-container {display:none; margin:0;}
+    .left, .right, .datetime, .quotes-container, .info span, .buttons button, .qr { animation: none; opacity: 1; transform: none; }
+    .buttons button { transition-duration: 0.2s; }
+    .buttons button::before { transition-duration: 0.4s; }
+    .quote, .author { transition-duration: 0.3s; }
+    .bio-content { padding: 20px; max-width: 90%; }
+    .bio-content h2 { font-size: 2rem; }
+    .bio-content p { font-size: 1rem; }
+    /* Mobile preloader */
+    .spinner { width:40px; height:40px; }
+    .preloader-text { display:none; }
+    .progress-container { width:90%; }
+    .progress-text { display:none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <!-- Preloader z progress barem -->
+  <div class="preloader" id="preloader">
+    <div class="spinner"></div>
+    <div class="preloader-text">Loading...</div>
+    <div class="progress-container">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-text" id="progressText">0%</div>
+  </div>
+
+  <!-- Parallax Layers -->
+  <img id="bgImage" class="parallax-layer bg" alt="Tło">
+  <div class="parallax-layer stars-layer" id="starsLayer"></div>
+  <div class="parallax-layer shapes-layer" id="shapesLayer"></div>
+  <div class="parallax-layer light-overlay" id="lightOverlay"></div>
+
+  <div class="datetime" id="datetime">
+    <span class="date"></span>
+    <div class="info"><span class="time"></span></div>
+  </div>
+  
+  <main class="main-content">
+    <section class="left">
+      <h1>Bartłomiej Adach</h1>
+      <div class="info">
+        <span>Music</span>
+        <span>Theater</span>
+        <span>Design</span>
+        <span>WebDev</span>
+        <span>GameDev</span>
+      </div>
+      <div class="buttons">
+        <button id="meBtn">Me</button>
+        <button>Projects</button>
+        <button>Contact</button>
+      </div>
+    </section>
+    <section class="right">
+      <h1 id="kimHeader">K!M_P33K</h1>
+      <div class="info" id="infoBox">
+        <span>Hacking / Cyber Security</span>
+      </div>
+      <div class="qr" id="qrBox">
+        <img src="qr.png" alt="QR Code">
+      </div>
+    </section>
+    <div class="quotes-container">
+      <div style="position:relative; display:inline-block;">
+        <h1 class="quote" id="quote"></h1>
+        <div class="author" id="author"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bio Modal -->
+  <div class="bio-modal" id="bioModal">
+    <button class="close-btn" onclick="closeBio()">&times;</button>
+    <div class="bio-content">
+      <h2>About Me</h2>
+      <p>I’m a self-taught creator, driven by curiosity and the need to make things.</p>
+      <p>My life is a constant search for answers about the nature of reality and the limits of understanding.</p>
+      <p>I write theatre plays and educational programs, create lyrics and rap recordings, and design games, apps, and websites.</p>
+      <p>I’m drawn to places where I can express myself — through words, sound, or code.</p>
+      <p>Creation is my way of existence.</p>
+    </div>
+  </div>
+
+  <script>
+    const preloader = document.getElementById('preloader');
+    const progressFill = document.getElementById('progressFill');
+    const progressText = document.getElementById('progressText');
+    const bg = document.getElementById('bgImage');
+    const starsLayer = document.getElementById('starsLayer');
+    const shapesLayer = document.getElementById('shapesLayer');
+    const overlay = document.getElementById('lightOverlay');
+    const datetimeEl = document.getElementById('datetime');
+    const dateEl = datetimeEl.querySelector('.date');
+    const timeEl = datetimeEl.querySelector('.time');
+    const quoteEl = document.getElementById('quote');
+    const authorEl = document.getElementById('author');
+    const meBtn = document.getElementById('meBtn');
+    const bioModal = document.getElementById('bioModal');
+
+    // Bio Modal Functions
+    function showBio() {
+      bioModal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBio() {
+      bioModal.classList.remove('show');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Event listeners for modal
+    meBtn.addEventListener('click', showBio);
+    bioModal.addEventListener('click', (e) => {
+      if (e.target === bioModal) closeBio();
+    });
+
+    // Parallax Scrolling with more layers
+    function updateParallax() {
+      const scrolled = window.pageYOffset;
+      const parallaxSpeeds = {
+        bg: 0.5,          // Deep background: slowest
+        stars: 0.3,       // Stars: slow drift
+        shapes: 0.2,      // Shapes: mid slow
+        overlay: 0.1,     // Overlay: very subtle
+        quotes: 0.05      // Quotes: subtle
+      };
+
+      // Background image parallax
+      const yPosBg = -(scrolled * parallaxSpeeds.bg);
+      bg.style.transform = `translateY(${yPosBg}px) scale(1.1)`;
+
+      // Stars layer
+      const yPosStars = -(scrolled * parallaxSpeeds.stars);
+      starsLayer.style.transform = `translateY(${yPosStars}px)`;
+
+      // Shapes layer
+      const yPosShapes = -(scrolled * parallaxSpeeds.shapes);
+      shapesLayer.style.transform = `translateY(${yPosShapes}px)`;
+
+      // Overlay parallax (subtle)
+      const yPosOverlay = -(scrolled * parallaxSpeeds.overlay);
+      overlay.style.transform = `translateY(${yPosOverlay}px)`;
+
+      // Quotes container subtle parallax
+      const quotesContainer = document.querySelector('.quotes-container');
+      if (quotesContainer) {
+        quotesContainer.style.transform = `translateY(${scrolled * parallaxSpeeds.quotes}px)`;
+      }
+    }
+
+    // Throttle function for performance
+    let ticking = false;
+    function requestTick() {
+      if (!ticking) {
+        requestAnimationFrame(updateParallax);
+        ticking = true;
+        setTimeout(() => { ticking = false; }, 16);
+      }
+    }
+
+    window.addEventListener('scroll', requestTick);
+
+    // Pokaz preloader na start
+    preloader.classList.add('show');
+
+    // Symulacja progress bara
+    let progress = 0;
+    const progressInterval = setInterval(() => {
+      progress += Math.random() * 5 + 2; // Symuluj nieregularny progress (2-7% co tick)
+      if (progress >= 100) {
+        progress = 100;
+        clearInterval(progressInterval);
+        // Ukryj preloader po osiągnięciu 100%
+        setTimeout(() => {
+          preloader.classList.add('hide');
+          setTimeout(() => preloader.remove(), 500);
+        }, 300);
+      }
+      progressFill.style.width = progress + '%';
+      progressText.textContent = Math.floor(progress) + '%';
+    }, 50); // Tick co 50ms (~2s do 100%)
+
+    const fbUrl = "https://scontent.fktw6-1.fna.fbcdn.net/v/t1.6435-9/81819503_1628600247293779_3658378972942565376_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=BV-1oBsM6vgQ7kNvwHrqGb1&_nc_oc=AdkU5tHkOYhvP7zUE_gl5ABIfvqSx4Wx-8JPGSxf6dEdQ-RIpuWaUR3IUnHVZYdEiIQXCnYP-ONE4B6yvZc5-J0S&_nc_zt=23&_nc_ht=scontent.fktw6-1.fna&_nc_gid=qqwGp9J9X1hfE-sv5WFj3Q&oh=00_AfhLsvUTpAgO-FGaqny2JoEOrbSuqk1blu2YB2wjlLLVGw&oe=69388F2F";
+
+    fetch(fbUrl, { method: 'HEAD' })
+      .then(response => { 
+        if (response.ok) {
+          bg.src = fbUrl;
+          bg.style.opacity = '0.9';
+        } else {
+          bg.src = 'me.png';
+        }
+      })
+      .catch(() => { 
+        bg.src = 'me.png';
+        bg.style.opacity = '0.9';
+      });
+
+    document.addEventListener('mousemove', e => {
+      const x = (e.clientX / window.innerWidth) * 100;
+      const y = (e.clientY / window.innerHeight) * 100;
+      overlay.style.background = `radial-gradient(circle at ${x}% ${y}%, rgba(255,0,90,0.15), rgba(0,0,0,0) 60%)`;
+    });
+
+    document.addEventListener('mouseleave', () => {
+      overlay.style.background = `radial-gradient(circle at 50% 50%, rgba(255,0,90,0.05), rgba(0,0,0,0) 60%)`;
+      setTimeout(() => {
+        overlay.style.background = `radial-gradient(circle at 50% 50%, rgba(255,0,90,0.15), rgba(0,0,0,0) 60%)`;
+      }, 500);
+    });
+
+    const quotes = [
+      { text: 'The quieter you become, the more you can hear.', author: 'Ram Dass' },
+      { text: 'I have no special talents. I am only passionately curious.', author: 'Albert Einstein' },
+      { text: 'True wisdom is knowing that you know nothing', author: 'Sokrates' },
+      { text: 'A mistake is always the first step toward discovery.', author: 'James Joyce' },
+      { text: 'Spend your time wisely, because you dont have much of it.', author: 'Justyna Adach' },
+      { text: 'Simplicity is the ultimate sophistication.', author: 'Leonardo da Vinci' }
+    ];
+
+    let quoteIndex = 0;
+
+    function typeQuote(text, author, i = 0) {
+      if (i < text.length) {
+        const char = text[i];
+        const span = document.createElement('span');
+        span.textContent = char;
+        span.style.opacity = '0';
+        span.style.transition = 'opacity 0.2s ease-out';
+        quoteEl.appendChild(span);
+        setTimeout(() => {
+          span.style.opacity = '1';
+          typeQuote(text, author, i + 1);
+        }, 60);
+      } else {
+        setTimeout(() => {
+          authorEl.textContent = `— ${author}`;
+          authorEl.classList.add('visible');
+          setTimeout(() => {
+            authorEl.classList.remove('visible');
+            fadeOutQuote();
+          }, 4000);
+        }, 200);
+      }
+    }
+
+    function fadeOutQuote() {
+      quoteEl.classList.add('fade-out');
+      authorEl.classList.add('fade-out');
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          quoteEl.classList.remove('fade-out');
+          authorEl.classList.remove('fade-out');
+          while (quoteEl.firstChild) {
+            quoteEl.removeChild(quoteEl.firstChild);
+          }
+          showNextQuote();
+        }, 500);
+      });
+    }
+
+    function showNextQuote() {
+      quoteIndex = (quoteIndex + 1) % quotes.length;
+      quoteEl.textContent = '';
+      authorEl.textContent = '';
+      typeQuote(quotes[quoteIndex].text, quotes[quoteIndex].author);
+    }
+
+    function syncQRWidth() {
+      const header = document.getElementById('kimHeader');
+      const qr = document.getElementById('qrBox');
+      const info = document.getElementById('infoBox');
+      if(header && qr && info) {
+        const headerWidth = header.offsetWidth;
+        qr.style.width = headerWidth + 'px';
+        info.style.maxWidth = headerWidth + 'px';
+      }
+    }
+
+    function updateDateTime() {
+      const now = new Date();
+      const timeString = now.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      dateEl.textContent = now.toLocaleDateString('pl-PL', { year: 'numeric', month: '2-digit', day: '2-digit' });
+      timeEl.textContent = `${timeString} Poland, Warsaw`;
+    }
+
+    setInterval(updateDateTime, 1000);
+    updateDateTime();
+
+    window.addEventListener('load', () => {
+      syncQRWidth();
+      bg.style.opacity = '0.9';
+      quoteEl.style.opacity = '1';
+      typeQuote(quotes[quoteIndex].text, quotes[quoteIndex].author);
+      updateParallax(); // Initial parallax position
+    });
+    window.addEventListener('resize', syncQRWidth);
+  </script>
+</body>
+</html>

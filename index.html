@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Bartłomiej Adach / K!M_P33K</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Preloader z progress barem -->
+  <div class="preloader" id="preloader">
+    <div class="spinner"></div>
+    <div class="preloader-text">Loading...</div>
+    <div class="progress-container">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-text" id="progressText">0%</div>
+  </div>
+
+  <div class="datetime" id="datetime">
+    <span class="date"></span>
+    <div class="info"><span class="time"></span></div>
+  </div>
+  <div class="light-overlay" id="lightOverlay"></div>
+  <img id="bgImage" class="bg" alt="Tło">
+  <section class="left">
+    <h1>Bartłomiej Adach</h1>
+    <div class="info">
+      <span>Music</span>
+      <span>Theater</span>
+      <span>Design</span>
+      <span>WebDev</span>
+      <span>GameDev</span>
+    </div>
+    <div class="buttons">
+      <button id="meBtn">Me</button>
+      <button id="projectsBtn">Projects</button>
+      <button id="contactBtn">Contact</button>
+    </div>
+    <div class="bio" id="bioSection">
+      <div class="bio-header">
+        <h2>About Me</h2>
+        <button class="close-btn" onclick="closeBio()">×</button>
+      </div>
+      <p>I’m a self-taught creator, driven by curiosity and the need to make things.</p>
+      <p>My life is a constant search for answers about the nature of reality and the limits of understanding.</p>
+      <p>I write theatre plays and educational programs, create lyrics and rap recordings, and design games, apps, and websites.</p>
+      <p>I’m drawn to places where I can express myself — through words, sound, or code.</p>
+      <p>Creation is my way of existence.</p>
+    </div>
+    <!-- Sekcja Contact z lewą/prawą stroną -->
+    <div class="contact" id="contactSection">
+      <div class="contact-header">
+        <h2>Contact</h2>
+        <button class="close-btn" onclick="closeContact()">×</button>
+      </div>
+      
+      <!-- Kontener dla lewej/prawej części obok siebie -->
+      <div class="sub-sections">
+        <!-- Lewa strona: Formularz -->
+        <div class="contact-form-wrapper">
+          <form id="contactForm" class="contact-form">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit">Send Message</button>
+          </form>
+        </div>
+
+        <!-- Prawa strona: Follow z kwadratami social media -->
+        <div class="follow-wrapper">
+          <h3>Follow</h3>
+          <div class="social-grid">
+            <ul class="social-list">
+              <li>
+                <a href="https://facebook.com/kimpeek96" target="_blank">
+                  <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M24 2.71c0-.45-.37-.81-.81-.81H.81C.36 1.9 0 2.26 0 2.71v18.58C0 21.74.36 22.1.81 22.1h22.38c.44 0 .81-.36.81-.81V2.71zm-9.5 18.58h-11v-11h11v11zM11 7.33c-1.5 0-2.71-1.22-2.71-2.71s1.21-2.71 2.71-2.71 2.71 1.22 2.71 2.71-1.21 2.71-2.71 2.71zm10.5 15.25H20v-11h1.5v11zM18.5 14.62h-1.5v-1.5h1.5v1.5zM18.5 17.12h-1.5v-1.5h1.5v1.5z"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://instagram.com/kimpeek96" target="_blank">
+                  <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M7.75 17h-1.5L5 13H2l2.25 4h.5L9.5 13H7.75zM17 15.25c0 .41-.34.75-.75.75h-5.5c-.41 0-.75-.34-.75-.75V10.75c0-.41.34-.75.75-.75h5.5c.41 0 .75.34.75.75v4.5zM12.5 17.75c.41 0 .75-.34.75-.75s-.34-.75-.75-.75h-4c-.41 0-.75.34-.75.75s.34.75.75.75h4zM22 3v18H2V3h20zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.5c3.31 0 6-2.69 6-6s-2.69-6-6-6-6 2.69-6 6 2.69 6 6 6zm0-10c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2z"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/kimpeek96" target="_blank">
+                  <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://youtube.com/kimpeek96" target="_blank">
+                  <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M21.582 6.198A4.969 4.969 0 0 0 17.288 2c-2.756 0-4.978 2.224-4.978 4.968v2.42h-3.27v3.007h3.27v7.605h3.665V13.4h3.11l.4-3.007h-3.51V7.174a.977.977 0 0 1 .72-1.59h2.76a4.969 4.969 0 0 0 0-9.968Z"/></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="right">
+    <h1 id="kimHeader">K!M_P33K</h1>
+    <div class="info" id="infoBox">
+      <span>Hacking / Cyber Security</span>
+    </div>
+    <div class="qr" id="qrBox">
+      <img src="qr.png" alt="QR Code">
+    </div>
+  </section>
+  <div class="quotes-container">
+    <div style="position:relative; display:inline-block;">
+      <h1 class="quote" id="quote"></h1>
+      <div class="author" id="author"></div>
+    </div>
+  </div>
+  <!-- Sekcja Projects z Modalem (wypełniana dynamicznie) -->
+  <div class="projects" id="projectsSection">
+    <div class="projects-header">
+      <h2>Projects</h2>
+      <button class="close-btn" onclick="closeProjects()">×</button>
+    </div>
+    <div class="projects-grid" id="projectsGrid">
+      <!-- Karty generowane dynamicznie -->
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
